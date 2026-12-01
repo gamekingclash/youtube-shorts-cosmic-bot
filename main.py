@@ -37,10 +37,16 @@ CHANNEL_DEFAULT_VOICE = "en-US-BrianMultilingualNeural"
 CHANNEL_TTS_RATE = "+3%"
 CHANNEL_TTS_PITCH = "-2Hz"
 _TRAILING_DANGLING_WORDS = {
-    "your", "to", "of", "in", "for", "the", "a", "an", "and", "or", "with", "from",
-    "how", "why", "that", "is", "are", "was", "were", "be", "completely", "secretly",
-    "quietly", "actually", "really", "always", "never", "truly", "still", "just", "very",
-    "into", "about", "before", "after", "without", "when", "while",
+    "your", "my", "our", "his", "her", "its", "their", "this", "these", "those",
+    "to", "of", "in", "for", "the", "a", "an", "and", "or", "but", "so", "as",
+    "at", "by", "on", "up", "out", "off", "over", "under", "with", "from", "into",
+    "about", "before", "after", "without", "between", "through", "during", "inside",
+    "how", "why", "that", "who", "whom", "whose", "which", "where", "when", "while",
+    "than", "then", "is", "are", "was", "were", "be", "being", "been", "has", "had",
+    "have", "do", "does", "did", "will", "would", "could", "should", "can", "may",
+    "might", "must", "not", "no", "every", "each", "any", "some", "most", "more",
+    "less", "only", "even", "almost", "nearly", "completely", "secretly", "quietly",
+    "actually", "really", "always", "never", "truly", "still", "just", "very",
 }
 
 
@@ -57,6 +63,29 @@ def _clean_cosmic_title(raw_title: str) -> str:
     return f"{t} #shorts"
 
 
+def _cap_script_words(parsed: dict, max_words: int = 92) -> dict:
+    """Hard safety cap so a Short never bloats past ~34s even if the LLM ignores word limits."""
+    scenes = parsed.get("scenes") or []
+    if not scenes:
+        return parsed
+    total = sum(len(str(s.get("narration", "")).split()) for s in scenes)
+    if total <= max_words:
+        return parsed
+    middle_indices = list(range(1, max(1, len(scenes) - 1)))
+    for _ in range(12):
+        total = sum(len(str(s.get("narration", "")).split()) for s in scenes)
+        if total <= max_words or not middle_indices:
+            break
+        idx = max(middle_indices, key=lambda i: len(str(scenes[i].get("narration", "")).split()))
+        nar = str(scenes[idx].get("narration", "")).strip()
+        sents = [p.strip() for p in re.split(r"(?<=[.!?])\s+", nar) if p.strip()]
+        if len(sents) >= 2:
+            scenes[idx]["narration"] = " ".join(sents[:-1])
+        else:
+            middle_indices.remove(idx)
+    return parsed
+
+
 def generate_script_and_metadata(topic: str) -> dict:
     """
     Generates an engaging, high-retention English YouTube Shorts script, title, description,
@@ -66,30 +95,31 @@ def generate_script_and_metadata(topic: str) -> dict:
     if api_key:
         prompt = f"""
 You are an elite YouTube Shorts scriptwriter specializing in Space, Astrophysics, Black Holes, James Webb Discoveries, and Cosmic Mysteries.
-Create a gripping, high-retention 28-36 second YouTube Short about: "{topic}"
+Create a gripping, high-retention 26-33 second YouTube Short about: "{topic}"
 
 Target Audience: US & global viewers fascinated by space exploration, cosmic anomalies, astronomy, and astrophysics.
 Tone: Cinematic, mysterious, awe-inspiring, gripping, scientific.
 
 Return ONLY valid JSON with this exact structure:
 {{
-  "title": "Complete, punchy Cosmic title strictly under 48 chars #shorts",
+  "title": "Complete, punchy Cosmic title strictly under 46 chars #shorts (NEVER truncate mid-phrase)",
   "description": "Engaging description with 5 relevant astronomy and space hashtags",
   "scenes": [
     {{
-      "narration": "1-2 punchy spoken sentences (14-18 words per scene) with natural punctuation (commas, periods, question marks, dashes) to guide realistic voice pauses and intonation (plain text, no emojis or stage directions).",
+      "narration": "1-2 tight spoken sentences (13-16 words per scene) with natural punctuation (commas, periods, question marks, dashes) to guide realistic voice pauses and intonation (plain text, no emojis or stage directions).",
       "search_query": "2-3 simple English keywords for stock video (e.g. 'galaxy spinning space', 'black hole event horizon', 'nebula stars deep space', 'earth from orbit', 'telescope night sky')",
       "image_prompt": "Cinematic visual description"
     }}
   ]
 }}
 Rules:
-- Create 5 to 6 scenes total with 75 to 95 spoken words across ALL scenes combined (never under 70 words, so the video runs 28-36 seconds for strong watch time).
+- Create EXACTLY 5 scenes total with STRICTLY 68 to 84 spoken words across ALL scenes combined (never under 64 words and NEVER over 88 words, so the video stays in the tight 26-33 second high-retention sweet spot).
 - Scene 1 narration MUST open with a mind-blowing cosmic hook sentence under 8 words (e.g. 'Something is moving through our galaxy.') followed by 1 short escalation sentence.
-- Final scene MUST end with a thought-provoking 1-line comment question (e.g. 'Would you dare step through it? Tell me below.').
+- Final scene MUST end with a sharp binary yes/no or either-or question viewers instinctively answer in comments (e.g. 'Would you take a one-way ticket past the event horizon—yes or no?'). Do NOT write generic filler like 'Tell me below'.
 - Use deliberate punctuation (commas, dashes) so speech synthesis flows with dramatic, human-like cadence.
 """
         best_parsed = None
+        best_dist = 10**9
         best_words = 0
         for model_name in ["gemini-flash-lite-latest", "gemini-flash-latest"]:
             for attempt in range(2):
@@ -111,28 +141,31 @@ Rules:
                             if "scenes" in parsed and len(parsed["scenes"]) >= 4:
                                 parsed["title"] = _clean_cosmic_title(parsed.get("title", topic))
                                 wc = sum(len(str(s.get("narration", "")).split()) for s in parsed["scenes"])
-                                if wc > best_words:
+                                dist = abs(wc - 76)
+                                if dist < best_dist:
                                     best_parsed = parsed
+                                    best_dist = dist
                                     best_words = wc
-                                if wc >= 62:
+                                if 64 <= wc <= 88:
                                     print(f"[OK] Script generated via Google Gemini API ({model_name}, {wc} words).")
                                     return parsed
-                                print(f"[WARN] Script too short ({wc} words < 62) on {model_name}; retrying for 28-36s target...")
+                                print(f"[WARN] Script length {wc} words outside 64-88 target on {model_name}; retrying for 26-33s pacing...")
                     else:
                         print(f"[WARN] Gemini model {model_name} attempt {attempt+1} returned status {resp.status_code}")
                 except Exception as exc:
                     print(f"[WARN] Gemini API call ({model_name}) attempt {attempt+1} failed: {exc}")
                 time.sleep(1.5)
         if best_parsed is not None:
-            print(f"[OK] Using best Gemini script ({best_words} words).")
+            best_parsed = _cap_script_words(best_parsed, max_words=92)
+            final_wc = sum(len(str(s.get("narration", "")).split()) for s in best_parsed["scenes"])
+            print(f"[OK] Using closest Gemini script ({best_words} -> {final_wc} words).")
             return best_parsed
 
     # Fallback script generator
     clean_topic = topic.strip().rstrip("?.!")
     print(f"[INFO] Generating Cosmic Secrets Shorts script for topic: '{clean_topic}'")
-    fallback_title = clean_topic[:55].rsplit(" ", 1)[0].rstrip(".,:-") if len(clean_topic) > 55 else clean_topic
     return {
-        "title": f"{fallback_title} #shorts",
+        "title": _clean_cosmic_title(clean_topic),
         "description": (
             f"Exploring {clean_topic} in deep space. "
             f"Subscribe for daily cosmic discoveries! #shorts #space #astronomy #universe #cosmic #science"
