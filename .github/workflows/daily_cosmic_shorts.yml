@@ -2,8 +2,8 @@ name: Daily Cosmic Shorts & Reels Generator
 
 on:
   schedule:
-    # Focused 1x/day US prime-time slot -> publishes at 20:30 UTC (23:30 TRT / 15:30 EST)
-    - cron: '45 15 * * *'
+    # Focused 1x/day US prime-time slot -> runs ~12h early (08:17 UTC) so GitHub cron lag never misses 20:30 UTC (23:30 TRT / 15:30 EST)
+    - cron: '17 8 * * *'
   workflow_dispatch:
 
 permissions:
