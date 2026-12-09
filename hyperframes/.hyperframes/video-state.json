@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "historyId": null,
+  "currentRevision": null,
+  "pendingChanges": true,
+  "files": {},
+  "revisions": {},
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "ec3bd7a9-c40c-4dce-9d73-3bc399927b11",
+      "completedAt": 1796833613042,
+      "output": "C:\\Users\\Admin\\.gemini\\antigravity\\scratch\\youtube-shorts-cosmic-bot\\output\\Cosmic_Why_Magnetars_Can_Erase_Your_DNA_Fr.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  },
+  "pendingArtifactCleanup": []
+}

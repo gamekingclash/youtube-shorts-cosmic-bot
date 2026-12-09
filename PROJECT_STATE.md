@@ -8,9 +8,10 @@
 
 - (`2026-12-01`) Tightened script length guard to `64–88` words (`26–33s` sweet spot, fixing `44s` bloat) with `_cap_script_words(max_words=92)`, binary comment CTA, and routed fallback + `_ensure_unique_title` through expanded `_clean_cosmic_title`; verified with `py_compile` + unit tests.
 - (`2026-12-05`) Moved `.github/workflows/daily_cosmic_shorts.yml` cron from `45 15 * * *` (`15:45 UTC`) to `17 8 * * *` (`08:17 UTC`) to absorb GitHub Actions cron lag ahead of the `20:30 UTC` publish slot.
+- (`2026-12-09`) Integrated self-contained **HyperFrames + GSAP + Three.js** deterministic renderer (`hyperframes/cosmic_template.html`, `hyperframes/package.json`), wired `_render_with_hyperframes()` into `main.py` (with `RENDER_ENGINE=moviepy` fallback), and added Node.js 22 + `npm ci` to `.github/workflows/daily_cosmic_shorts.yml`. Verified end-to-end render (`Cosmic_Why_Magnetars_Can_Erase_Your_DNA_Fr.mp4`, `27.5s`, `1080x1920 @ 30fps`, `h264 + aac`).
 
 ## Current State
-- `youtube-shorts-cosmic-bot` updated, verified, and pushed to `origin/main` (`13` subs, `9,150` views as of `2026-12-05`; cron `08:17 UTC` -> publishes `20:30 UTC`).
+- `youtube-shorts-cosmic-bot` upgraded locally with HyperFrames + GSAP + Three.js; sample delivered to `C:\Users\Admin\Desktop\HyperFrames_Samples\cosmic_info_v2.mp4`. Not yet pushed to `origin/main`.
 
 ## Next Step
-- Monitor 1x/day Cosmic Shorts (`20:30 UTC`) recovery over the next 5–7 days before re-enabling long-form cron.
+- Review `cosmic_info_v2.mp4`, then `git add` & `git push` `youtube-shorts-cosmic-bot` so GitHub Actions uses the new HyperFrames renderer automatically.
