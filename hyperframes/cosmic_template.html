@@ -5,12 +5,21 @@
   <meta name="viewport" content="width=1080, initial-scale=1.0" />
   <title>Cosmic Shorts — HyperFrames Engine</title>
   <style>
+    :root {
+      --c1: #00e5ff;
+      --c2: #f59e0b;
+      --bg: #020510;
+      --bg-mid: #0b1c3f;
+      --c1-rgb: 0, 229, 255;
+      --c2-rgb: 245, 158, 11;
+      --bg-rgb: 2, 5, 16;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
       width: 1080px;
       height: 1920px;
       overflow: hidden;
-      background: #020510;
+      background: var(--bg);
       font-family: "DejaVu Sans", "Liberation Sans", "Segoe UI", system-ui, sans-serif;
       color: #f8fafc;
     }
@@ -19,7 +28,7 @@
       width: 1080px;
       height: 1920px;
       overflow: hidden;
-      background: radial-gradient(circle at 50% 44%, #0b1c3f 0%, #030816 64%, #020510 100%);
+      background: radial-gradient(circle at 50% 44%, var(--bg-mid) 0%, rgba(var(--bg-rgb), 0.96) 64%, var(--bg) 100%);
     }
     #webgl-canvas {
       position: absolute;
@@ -35,8 +44,8 @@
       z-index: 2;
       pointer-events: none;
       background:
-        radial-gradient(circle at 28% 36%, rgba(0, 229, 255, 0.18), transparent 46%),
-        radial-gradient(circle at 74% 62%, rgba(245, 158, 11, 0.16), transparent 48%);
+        radial-gradient(circle at 28% 36%, rgba(var(--c1-rgb), 0.18), transparent 46%),
+        radial-gradient(circle at 74% 62%, rgba(var(--c2-rgb), 0.16), transparent 48%);
       mix-blend-mode: screen;
     }
     .vignette {
@@ -44,7 +53,7 @@
       inset: 0;
       z-index: 3;
       pointer-events: none;
-      background: radial-gradient(circle at 50% 45%, transparent 44%, rgba(2, 5, 16, 0.82) 100%);
+      background: radial-gradient(circle at 50% 45%, transparent 44%, rgba(var(--bg-rgb), 0.84) 100%);
     }
     .hud-top {
       position: absolute;
@@ -60,17 +69,17 @@
     .pill {
       padding: 12px 24px;
       border-radius: 999px;
-      border: 2px solid rgba(0, 229, 255, 0.72);
-      background: rgba(3, 9, 22, 0.84);
+      border: 2px solid rgba(var(--c1-rgb), 0.75);
+      background: rgba(var(--bg-rgb), 0.84);
       font-size: 22px;
       font-weight: 800;
       letter-spacing: 2.5px;
       text-transform: uppercase;
-      color: #38bdf8;
+      color: var(--c1);
     }
     .pill.accent {
-      border-color: rgba(245, 158, 11, 0.82);
-      color: #fbbf24;
+      border-color: rgba(var(--c2-rgb), 0.82);
+      color: var(--c2);
     }
     .headline-card {
       position: absolute;
@@ -80,16 +89,16 @@
       z-index: 6;
       padding: 28px 34px;
       border-radius: 24px;
-      background: rgba(3, 9, 22, 0.88);
-      border: 4px solid #00e5ff;
-      box-shadow: 0 0 46px rgba(0, 229, 255, 0.34);
+      background: rgba(var(--bg-rgb), 0.88);
+      border: 4px solid var(--c1);
+      box-shadow: 0 0 46px rgba(var(--c1-rgb), 0.34);
       text-align: center;
     }
     .kicker {
       font-size: 23px;
       font-weight: 800;
       letter-spacing: 4px;
-      color: #00e5ff;
+      color: var(--c1);
       text-transform: uppercase;
       margin-bottom: 10px;
     }
@@ -108,8 +117,8 @@
       height: 290px;
       z-index: 4;
       border-radius: 22px;
-      background: linear-gradient(180deg, rgba(4, 14, 34, 0.58) 0%, rgba(2, 5, 16, 0.72) 100%);
-      border: 2px solid rgba(0, 229, 255, 0.32);
+      background: linear-gradient(180deg, rgba(var(--bg-rgb), 0.62) 0%, rgba(var(--bg-rgb), 0.78) 100%);
+      border: 2px solid rgba(var(--c1-rgb), 0.35);
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.48);
       padding: 18px 24px;
       pointer-events: none;
@@ -125,10 +134,10 @@
       text-transform: uppercase;
     }
     .curve-label {
-      color: #38bdf8;
+      color: var(--c1);
     }
     .curve-metric {
-      color: #fbbf24;
+      color: var(--c2);
       font-variant-numeric: tabular-nums;
     }
     #telemetry-svg {
@@ -152,23 +161,23 @@
     .caption-box {
       padding: 22px 34px;
       border-radius: 22px;
-      background: rgba(2, 5, 16, 0.90);
-      border: 3px solid rgba(245, 158, 11, 0.80);
+      background: rgba(var(--bg-rgb), 0.90);
+      border: 3px solid rgba(var(--c2-rgb), 0.82);
       box-shadow: 0 18px 44px rgba(0, 0, 0, 0.82);
       text-align: center;
       font-size: 50px;
       font-weight: 900;
       line-height: 1.18;
       letter-spacing: 0.5px;
-      color: #fef3c7;
+      color: #f8fafc;
       text-transform: uppercase;
       text-shadow: 0 3px 12px rgba(0, 0, 0, 0.92);
       opacity: 0;
     }
     .caption-box.hook {
-      border-color: #00e5ff;
+      border-color: var(--c1);
       color: #ffffff;
-      box-shadow: 0 0 40px rgba(0, 229, 255, 0.52);
+      box-shadow: 0 0 40px rgba(var(--c1-rgb), 0.52);
     }
     .progress-bar {
       position: absolute;
@@ -184,7 +193,7 @@
     .progress-fill {
       width: 100%;
       height: 100%;
-      background: linear-gradient(90deg, #00e5ff, #38bdf8, #f59e0b);
+      background: linear-gradient(90deg, var(--c1), var(--c2));
       transform-origin: left center;
       transform: scaleX(0);
     }
@@ -224,50 +233,101 @@
 
     <div class="curve-panel">
       <div class="curve-header">
-        <span class="curve-label">DEEP SPACE TELEMETRY</span>
+        <span id="curve-label" class="curve-label">DEEP SPACE TELEMETRY</span>
         <span id="curve-metric" class="curve-metric">10^2.0 G</span>
       </div>
       <svg id="telemetry-svg" viewBox="0 0 904 215" preserveAspectRatio="none">
         <defs>
           <linearGradient id="curveStroke" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#00e5ff" />
-            <stop offset="65%" stop-color="#38bdf8" />
-            <stop offset="100%" stop-color="#f59e0b" />
+            <stop id="grad-stop-1" offset="0%" stop-color="#00e5ff" />
+            <stop id="grad-stop-2" offset="100%" stop-color="#f59e0b" />
           </linearGradient>
           <linearGradient id="curveFill" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="rgba(0, 229, 255, 0.38)" />
-            <stop offset="100%" stop-color="rgba(0, 229, 255, 0.0)" />
+            <stop id="grad-fill-1" offset="0%" stop-color="rgba(0, 229, 255, 0.36)" />
+            <stop id="grad-fill-2" offset="100%" stop-color="rgba(0, 229, 255, 0.0)" />
           </linearGradient>
           <clipPath id="curveRevealClip">
             <rect id="curve-clip-rect" x="0" y="0" width="904" height="215" />
           </clipPath>
         </defs>
-        <line x1="0" y1="54" x2="904" y2="54" stroke="rgba(0, 229, 255, 0.16)" stroke-width="1.5" stroke-dasharray="6 8" />
-        <line x1="0" y1="108" x2="904" y2="108" stroke="rgba(0, 229, 255, 0.16)" stroke-width="1.5" stroke-dasharray="6 8" />
-        <line x1="0" y1="162" x2="904" y2="162" stroke="rgba(0, 229, 255, 0.16)" stroke-width="1.5" stroke-dasharray="6 8" />
-        <path
-          id="telemetry-area"
-          d="M 12 192 C 165 188, 290 176, 420 148 C 560 118, 690 68, 892 16 L 892 204 L 12 204 Z"
-          fill="url(#curveFill)"
-          clip-path="url(#curveRevealClip)"
-        />
-        <path
-          d="M 12 192 C 165 188, 290 176, 420 148 C 560 118, 690 68, 892 16"
-          fill="none"
-          stroke="rgba(0, 229, 255, 0.22)"
-          stroke-width="4"
-          stroke-linecap="round"
-        />
-        <path
-          id="telemetry-path"
-          d="M 12 192 C 165 188, 290 176, 420 148 C 560 118, 690 68, 892 16"
-          fill="none"
-          stroke="url(#curveStroke)"
-          stroke-width="7"
-          stroke-linecap="round"
-        />
-        <circle id="telemetry-halo" cx="12" cy="192" r="18" fill="rgba(245, 158, 11, 0.32)" />
-        <circle id="telemetry-dot" cx="12" cy="192" r="8" fill="#fbbf24" stroke="#ffffff" stroke-width="2.5" />
+
+        <!-- HUD Mode 0: Exponential Trajectory Curve -->
+        <g id="hud-mode-0" display="none">
+          <line class="hud-grid-line" x1="0" y1="54" x2="904" y2="54" stroke="rgba(0, 229, 255, 0.16)" stroke-width="1.5" stroke-dasharray="6 8" />
+          <line class="hud-grid-line" x1="0" y1="108" x2="904" y2="108" stroke="rgba(0, 229, 255, 0.16)" stroke-width="1.5" stroke-dasharray="6 8" />
+          <line class="hud-grid-line" x1="0" y1="162" x2="904" y2="162" stroke="rgba(0, 229, 255, 0.16)" stroke-width="1.5" stroke-dasharray="6 8" />
+          <path
+            id="telemetry-area"
+            d="M 12 192 C 165 188, 290 176, 420 148 C 560 118, 690 68, 892 16 L 892 204 L 12 204 Z"
+            fill="url(#curveFill)"
+            clip-path="url(#curveRevealClip)"
+          />
+          <path
+            id="telemetry-ghost"
+            d="M 12 192 C 165 188, 290 176, 420 148 C 560 118, 690 68, 892 16"
+            fill="none"
+            stroke="rgba(0, 229, 255, 0.22)"
+            stroke-width="4"
+            stroke-linecap="round"
+          />
+          <path
+            id="telemetry-path"
+            d="M 12 192 C 165 188, 290 176, 420 148 C 560 118, 690 68, 892 16"
+            fill="none"
+            stroke="url(#curveStroke)"
+            stroke-width="7"
+            stroke-linecap="round"
+          />
+          <circle id="telemetry-halo" cx="12" cy="192" r="18" fill="rgba(245, 158, 11, 0.32)" />
+          <circle id="telemetry-dot" cx="12" cy="192" r="8" fill="#f59e0b" stroke="#ffffff" stroke-width="2.5" />
+        </g>
+
+        <!-- HUD Mode 1: 12-Bar Live Spectrum / Telemetry Equalizer -->
+        <g id="hud-mode-1" display="none"></g>
+
+        <!-- HUD Mode 2: Circular Radial Gauge + Radar Sweep -->
+        <g id="hud-mode-2" display="none">
+          <g id="radar-group" transform="translate(230, 108)">
+            <circle cx="0" cy="0" r="88" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="2" />
+            <circle cx="0" cy="0" r="58" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1.5" stroke-dasharray="4 6" />
+            <circle cx="0" cy="0" r="28" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1.5" />
+            <line x1="-94" y1="0" x2="94" y2="0" stroke="rgba(255,255,255,0.14)" stroke-width="1.5" />
+            <line x1="0" y1="-94" x2="0" y2="94" stroke="rgba(255,255,255,0.14)" stroke-width="1.5" />
+            <path id="radar-wedge" d="M 0 0 L 88 0 A 88 88 0 0 0 62 -62 Z" fill="rgba(0, 229, 255, 0.22)" />
+            <line id="radar-sweep" x1="0" y1="0" x2="88" y2="0" stroke="#00e5ff" stroke-width="3.5" stroke-linecap="round" />
+            <circle id="radar-blip-1" cx="42" cy="-34" r="5" fill="#f59e0b" />
+            <circle id="radar-blip-2" cx="-52" cy="24" r="4" fill="#00e5ff" />
+            <circle id="radar-blip-3" cx="22" cy="54" r="4.5" fill="#f59e0b" />
+            <circle cx="0" cy="0" r="4.5" fill="#ffffff" />
+          </g>
+          <g id="gauge-group" transform="translate(650, 108)">
+            <circle cx="0" cy="0" r="82" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="14" />
+            <circle
+              id="radial-gauge-arc"
+              cx="0"
+              cy="0"
+              r="82"
+              fill="none"
+              stroke="url(#curveStroke)"
+              stroke-width="14"
+              stroke-linecap="round"
+              transform="rotate(-90)"
+            />
+            <circle cx="0" cy="0" r="60" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1.5" stroke-dasharray="3 5" />
+            <text id="radial-gauge-pct" x="0" y="8" text-anchor="middle" fill="#ffffff" font-size="34" font-weight="900">0%</text>
+            <text x="0" y="34" text-anchor="middle" fill="rgba(255,255,255,0.68)" font-size="14" font-weight="800" letter-spacing="2">SYNC</text>
+          </g>
+        </g>
+
+        <!-- HUD Mode 3: Dual-Line Tension Waveform -->
+        <g id="hud-mode-3" display="none">
+          <line x1="0" y1="54" x2="904" y2="54" stroke="rgba(255,255,255,0.1)" stroke-width="1.5" stroke-dasharray="6 8" />
+          <line x1="0" y1="108" x2="904" y2="108" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" />
+          <line x1="0" y1="162" x2="904" y2="162" stroke="rgba(255,255,255,0.1)" stroke-width="1.5" stroke-dasharray="6 8" />
+          <path id="wave-line-2" d="" fill="none" stroke="#f59e0b" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.86" />
+          <path id="wave-line-1" d="" fill="none" stroke="#00e5ff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+          <line id="wave-cursor" x1="0" y1="12" x2="0" y2="204" stroke="rgba(255,255,255,0.45)" stroke-width="2" stroke-dasharray="4 4" />
+        </g>
       </svg>
     </div>
 
@@ -306,6 +366,83 @@
       };
     }
 
+    const seed = hashString(MANIFEST.title || "cosmic");
+    const sceneMode = seed % 6;
+    const paletteIdx = (seed >>> 3) % 5;
+    const hudMode = (seed >>> 6) % 4;
+    const rand = mulberry32(seed);
+
+    // 5 Curated Cosmic Palettes
+    const PALETTES = [
+      {
+        name: "Cyan & Solar Gold",
+        c1: "#00e5ff",
+        c2: "#f59e0b",
+        bg: "#020510",
+        bgMid: "#0b1c3f",
+        c1Rgb: "0, 229, 255",
+        c2Rgb: "245, 158, 11",
+        bgRgb: "2, 5, 16"
+      },
+      {
+        name: "Electric Violet & Magenta",
+        c1: "#a855f7",
+        c2: "#ec4899",
+        bg: "#070212",
+        bgMid: "#220a3d",
+        c1Rgb: "168, 85, 247",
+        c2Rgb: "236, 72, 153",
+        bgRgb: "7, 2, 18"
+      },
+      {
+        name: "Ice Blue & Pure White",
+        c1: "#38bdf8",
+        c2: "#f8fafc",
+        bg: "#020814",
+        bgMid: "#0c2242",
+        c1Rgb: "56, 189, 248",
+        c2Rgb: "248, 250, 252",
+        bgRgb: "2, 8, 20"
+      },
+      {
+        name: "Deep Indigo & Mint",
+        c1: "#6366f1",
+        c2: "#2dd4bf",
+        bg: "#030414",
+        bgMid: "#131645",
+        c1Rgb: "99, 102, 241",
+        c2Rgb: "45, 212, 191",
+        bgRgb: "3, 4, 20"
+      },
+      {
+        name: "Nebula Rose & Amber",
+        c1: "#fb7185",
+        c2: "#fbbf24",
+        bg: "#100309",
+        bgMid: "#360b1d",
+        c1Rgb: "251, 113, 133",
+        c2Rgb: "251, 191, 36",
+        bgRgb: "16, 3, 9"
+      }
+    ];
+
+    const pal = PALETTES[paletteIdx];
+    const rootStyle = document.documentElement.style;
+    rootStyle.setProperty("--c1", pal.c1);
+    rootStyle.setProperty("--c2", pal.c2);
+    rootStyle.setProperty("--bg", pal.bg);
+    rootStyle.setProperty("--bg-mid", pal.bgMid);
+    rootStyle.setProperty("--c1-rgb", pal.c1Rgb);
+    rootStyle.setProperty("--c2-rgb", pal.c2Rgb);
+    rootStyle.setProperty("--bg-rgb", pal.bgRgb);
+
+    // Sync SVG gradient stops & HUD colors with active palette
+    document.getElementById("grad-stop-1").setAttribute("stop-color", pal.c1);
+    document.getElementById("grad-stop-2").setAttribute("stop-color", pal.c2);
+    document.getElementById("grad-fill-1").setAttribute("stop-color", `rgba(${pal.c1Rgb}, 0.36)`);
+    document.getElementById("grad-fill-2").setAttribute("stop-color", `rgba(${pal.c1Rgb}, 0.0)`);
+
+    // Helper to create portal frame geometry (used in sceneMode 0)
     function createPortalGeometry(sides, outerRadius, innerRadius, depth) {
       const shape = new THREE.Shape();
       for (let i = 0; i < sides; i++) {
@@ -349,130 +486,94 @@
     renderer.setPixelRatio(1);
     renderer.setSize(1080, 1920, false);
 
+    const col1 = new THREE.Color(pal.c1);
+    const col2 = new THREE.Color(pal.c2);
+    const colBg = new THREE.Color(pal.bg);
+    const colWhite = new THREE.Color(0xf8fafc);
+
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x020510, 0.016);
+    scene.fog = new THREE.FogExp2(colBg.getHex(), 0.0155);
     const camera = new THREE.PerspectiveCamera(62, 1080 / 1920, 0.1, 250);
-    const rand = mulberry32(hashString(MANIFEST.title || "cosmic"));
 
-    // Lighting for metallic obsidian / cyan / solar-gold wormhole portals
-    const ambientLight = new THREE.AmbientLight(0xdbeafe, 0.9);
+    // AmbientLight + dual DirectionalLights
+    const ambientLight = new THREE.AmbientLight(0xdbeafe, 0.92);
     scene.add(ambientLight);
-    const cyanLight = new THREE.DirectionalLight(0x00e5ff, 2.5);
-    cyanLight.position.set(-6, 9, 10);
-    scene.add(cyanLight);
-    const goldLight = new THREE.DirectionalLight(0xf59e0b, 2.3);
-    goldLight.position.set(7, -6, 8);
-    scene.add(goldLight);
+    const dirLight1 = new THREE.DirectionalLight(col1, 2.6);
+    dirLight1.position.set(-6, 9, 10);
+    scene.add(dirLight1);
+    const dirLight2 = new THREE.DirectionalLight(col2, 2.4);
+    dirLight2.position.set(7, -6, 8);
+    scene.add(dirLight2);
 
-    // 1. Scrolling dual perspective GridHelper rails below & above the wormhole corridor
+    // Shared palette-derived materials
+    const mat1 = new THREE.MeshStandardMaterial({
+      color: col1.clone().multiplyScalar(0.18).lerp(colBg, 0.25),
+      emissive: col1.clone().multiplyScalar(0.42),
+      emissiveIntensity: 0.9,
+      metalness: 0.78,
+      roughness: 0.22
+    });
+    const mat2 = new THREE.MeshStandardMaterial({
+      color: col2.clone().multiplyScalar(0.18).lerp(colBg, 0.25),
+      emissive: col2.clone().multiplyScalar(0.42),
+      emissiveIntensity: 0.92,
+      metalness: 0.82,
+      roughness: 0.20
+    });
+    const edgeMat1 = new THREE.LineBasicMaterial({ color: col1, transparent: true, opacity: 0.92 });
+    const edgeMat2 = new THREE.LineBasicMaterial({ color: col2, transparent: true, opacity: 0.94 });
+
+    // Scrolling dual perspective GridHelper rails
     const gridGroup = new THREE.Group();
     const gridSize = 48;
     const gridDivs = 24;
+    const subCol1 = col1.clone().multiplyScalar(0.28);
+    const subCol2 = col2.clone().multiplyScalar(0.24);
 
-    const gridFloorA = new THREE.GridHelper(gridSize, gridDivs, 0x00e5ff, 0x0c4a6e);
-    gridFloorA.position.set(0, -4.8, -16);
+    const gridFloorA = new THREE.GridHelper(gridSize, gridDivs, col1, subCol1);
+    gridFloorA.position.set(0, -5.0, -16);
     gridFloorA.material.transparent = true;
-    gridFloorA.material.opacity = 0.52;
+    gridFloorA.material.opacity = 0.50;
 
-    const gridFloorB = new THREE.GridHelper(gridSize, gridDivs, 0xf59e0b, 0x1e3a8a);
-    gridFloorB.position.set(0, -4.8, -16 - gridSize);
+    const gridFloorB = new THREE.GridHelper(gridSize, gridDivs, col2, subCol2);
+    gridFloorB.position.set(0, -5.0, -16 - gridSize);
     gridFloorB.material.transparent = true;
-    gridFloorB.material.opacity = 0.44;
+    gridFloorB.material.opacity = 0.42;
 
-    const gridCeilA = new THREE.GridHelper(gridSize, gridDivs, 0x38bdf8, 0x0c4a6e);
-    gridCeilA.position.set(0, 4.8, -16);
+    const gridCeilA = new THREE.GridHelper(gridSize, gridDivs, col1, subCol1);
+    gridCeilA.position.set(0, 5.0, -16);
     gridCeilA.material.transparent = true;
-    gridCeilA.material.opacity = 0.42;
+    gridCeilA.material.opacity = 0.36;
 
-    const gridCeilB = new THREE.GridHelper(gridSize, gridDivs, 0xf59e0b, 0x1e3a8a);
-    gridCeilB.position.set(0, 4.8, -16 - gridSize);
+    const gridCeilB = new THREE.GridHelper(gridSize, gridDivs, col2, subCol2);
+    gridCeilB.position.set(0, 5.0, -16 - gridSize);
     gridCeilB.material.transparent = true;
-    gridCeilB.material.opacity = 0.36;
+    gridCeilB.material.opacity = 0.30;
 
     gridGroup.add(gridFloorA, gridFloorB, gridCeilA, gridCeilB);
     scene.add(gridGroup);
 
-    // 2. 28 lit solid metallic hexagonal/octagonal wormhole portal frames (-56 -> +8)
-    const portalGroup = new THREE.Group();
-    const portalCount = 28;
+    // 900 seeded stars streaking forward (deterministic mulberry32 PRNG)
     const tunnelMinZ = -56;
     const tunnelMaxZ = 8;
     const tunnelSpan = tunnelMaxZ - tunnelMinZ;
-
-    const hexGeo = createPortalGeometry(6, 3.65, 3.0, 0.24);
-    const octGeo = createPortalGeometry(8, 3.85, 3.18, 0.26);
-    const hexEdgesGeo = new THREE.EdgesGeometry(hexGeo, 18);
-    const octEdgesGeo = new THREE.EdgesGeometry(octGeo, 18);
-
-    const cyanMetalMat = new THREE.MeshStandardMaterial({
-      color: 0x0c2444,
-      emissive: 0x004e64,
-      emissiveIntensity: 0.85,
-      metalness: 0.78,
-      roughness: 0.22
-    });
-    const goldMetalMat = new THREE.MeshStandardMaterial({
-      color: 0x3b2606,
-      emissive: 0x78350f,
-      emissiveIntensity: 0.9,
-      metalness: 0.82,
-      roughness: 0.20
-    });
-    const cyanEdgeMat = new THREE.LineBasicMaterial({ color: 0x00e5ff, transparent: true, opacity: 0.90 });
-    const goldEdgeMat = new THREE.LineBasicMaterial({ color: 0xfbbf24, transparent: true, opacity: 0.94 });
-
-    const portals = [];
-    for (let i = 0; i < portalCount; i++) {
-      const isOct = i % 2 === 1;
-      const isGold = i % 4 === 3;
-      const mesh = new THREE.Mesh(
-        isOct ? octGeo : hexGeo,
-        isGold ? goldMetalMat : cyanMetalMat
-      );
-      const edges = new THREE.LineSegments(
-        isOct ? octEdgesGeo : hexEdgesGeo,
-        isGold ? goldEdgeMat : cyanEdgeMat
-      );
-      mesh.add(edges);
-
-      const baseZ = tunnelMinZ + (i / portalCount) * tunnelSpan;
-      const baseRot = rand() * Math.PI * 0.5 + i * 0.14;
-      mesh.position.set(0, 0, baseZ);
-      mesh.rotation.z = baseRot;
-      portalGroup.add(mesh);
-      portals.push({ mesh, baseZ, baseRot, idx: i });
-    }
-    scene.add(portalGroup);
-
-    // Distant event-horizon core beacon at far end of tunnel
-    const horizonRing = new THREE.Mesh(
-      new THREE.TorusGeometry(1.55, 0.08, 12, 48),
-      new THREE.MeshBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.75 })
-    );
-    horizonRing.position.set(0, 0, -54);
-    scene.add(horizonRing);
-
-    // 3. 1,000 seeded warp stars streaking forward (deterministic mulberry32 PRNG)
-    const starCount = 1000;
+    const starCount = 900;
     const starBaseX = new Float32Array(starCount);
     const starBaseY = new Float32Array(starCount);
     const starBaseZ = new Float32Array(starCount);
     const starSpeed = new Float32Array(starCount);
     const starPos = new Float32Array(starCount * 3);
     const starCol = new Float32Array(starCount * 3);
-    const cCyan = new THREE.Color(0x38bdf8);
-    const cGold = new THREE.Color(0xfbbf24);
-    const cWhite = new THREE.Color(0xf8fafc);
 
     for (let i = 0; i < starCount; i++) {
       const angle = rand() * Math.PI * 2;
-      const radius = 1.4 + Math.pow(rand(), 0.75) * 18.0;
+      const radius = 1.6 + Math.pow(rand(), 0.75) * 18.0;
       starBaseX[i] = Math.cos(angle) * radius;
       starBaseY[i] = Math.sin(angle) * radius * 1.35;
       starBaseZ[i] = tunnelMinZ - 8 + rand() * (tunnelSpan + 8);
-      starSpeed[i] = 16.0 + rand() * 14.0;
+      starSpeed[i] = 15.0 + rand() * 14.0;
       const rCol = rand();
-      const mix = rCol > 0.72 ? cGold : (rCol > 0.28 ? cCyan : cWhite);
+      const mix = rCol > 0.70 ? col2 : (rCol > 0.25 ? col1 : colWhite);
       starCol[i * 3] = mix.r;
       starCol[i * 3 + 1] = mix.g;
       starCol[i * 3 + 2] = mix.b;
@@ -486,18 +587,524 @@
     );
     scene.add(stars);
 
+    // Build one of 6 Distinct Lit 3D Scene Architectures
+    const sceneGroup = new THREE.Group();
+    scene.add(sceneGroup);
+    let updateSceneFn = () => {};
+
+    if (sceneMode === 0) {
+      // 0: Wormhole Tunnel (28 metallic octagonal/hexagonal portal frames streaming toward camera)
+      const portalCount = 28;
+      const hexGeo = createPortalGeometry(6, 3.65, 3.0, 0.24);
+      const octGeo = createPortalGeometry(8, 3.85, 3.18, 0.26);
+      const hexEdgesGeo = new THREE.EdgesGeometry(hexGeo, 18);
+      const octEdgesGeo = new THREE.EdgesGeometry(octGeo, 18);
+      const portals = [];
+
+      for (let i = 0; i < portalCount; i++) {
+        const isOct = i % 2 === 1;
+        const isAlt = i % 4 === 3;
+        const mesh = new THREE.Mesh(isOct ? octGeo : hexGeo, isAlt ? mat2 : mat1);
+        mesh.add(new THREE.LineSegments(isOct ? octEdgesGeo : hexEdgesGeo, isAlt ? edgeMat2 : edgeMat1));
+        const baseZ = tunnelMinZ + (i / portalCount) * tunnelSpan;
+        const baseRot = rand() * Math.PI * 0.5 + i * 0.14;
+        mesh.position.set(0, 0, baseZ);
+        mesh.rotation.z = baseRot;
+        sceneGroup.add(mesh);
+        portals.push({ mesh, baseZ, baseRot, idx: i });
+      }
+
+      const horizonGeo = new THREE.TorusGeometry(1.55, 0.10, 12, 48);
+      const horizonRing = new THREE.Mesh(horizonGeo, mat2);
+      horizonRing.add(new THREE.LineSegments(new THREE.EdgesGeometry(horizonGeo, 20), edgeMat2));
+      horizonRing.position.set(0, 0, -54);
+      sceneGroup.add(horizonRing);
+
+      updateSceneFn = (t, p, sceneKick, activeIdx) => {
+        const portalSpeed = 13.5;
+        const twistBase = t * 0.42 + p * 1.8 + sceneKick * 0.25;
+        for (let i = 0; i < portals.length; i++) {
+          const portal = portals[i];
+          const z = ((portal.baseZ - tunnelMinZ + t * portalSpeed) % tunnelSpan) + tunnelMinZ;
+          const depthFrac = Math.max(0, (tunnelMaxZ - z) / tunnelSpan);
+          const curveAmp = Math.pow(depthFrac, 1.45);
+          portal.mesh.position.x = Math.sin(t * 0.55 + z * 0.065) * 2.1 * curveAmp;
+          portal.mesh.position.y = Math.cos(t * 0.46 + z * 0.06) * 1.55 * curveAmp;
+          portal.mesh.position.z = z;
+          portal.mesh.rotation.z = portal.baseRot + twistBase + portal.idx * 0.16;
+        }
+        horizonRing.position.x = Math.sin(t * 0.55 - 54 * 0.065) * 1.95;
+        horizonRing.position.y = Math.cos(t * 0.46 - 54 * 0.06) * 1.45;
+        horizonRing.rotation.z = -t * 1.1;
+        horizonRing.scale.setScalar(1.0 + Math.sin(t * 2.6) * 0.12 + sceneKick * 0.35);
+
+        const bankSign = activeIdx % 2 === 0 ? 1 : -1;
+        const bankAngle = Math.sin(t * 0.65) * 0.14 + sceneKick * 0.12 * bankSign;
+        camera.position.set(
+          Math.sin(t * 0.52) * 0.62,
+          Math.cos(t * 0.68) * 0.48,
+          3.8 - Math.sin(t * 0.72) * 0.65 - sceneKick * 0.45
+        );
+        camera.up.set(Math.sin(bankAngle), Math.cos(bankAngle), 0);
+        camera.lookAt(Math.sin(t * 0.48) * 0.95, Math.cos(t * 0.56) * 0.72, -24);
+      };
+    } else if (sceneMode === 1) {
+      // 1: Orbital Gyroscope / Planetary Rings (concentric tilted 3D torus rings + glowing central core + orbiting moons)
+      const gyroRoot = new THREE.Group();
+      gyroRoot.position.set(0, -0.2, -13.5);
+      sceneGroup.add(gyroRoot);
+
+      const coreGeo = new THREE.IcosahedronGeometry(1.75, 1);
+      const coreMesh = new THREE.Mesh(coreGeo, mat2);
+      coreMesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(coreGeo, 10), edgeMat2));
+      gyroRoot.add(coreMesh);
+
+      const ringSpecs = [
+        { r: 3.1, tube: 0.16, tiltX: 0.55, tiltY: 0.25, speedX: 0.7, speedY: 0.45, alt: false },
+        { r: 4.1, tube: 0.15, tiltX: -0.65, tiltY: 0.85, speedX: -0.5, speedY: 0.8, alt: true },
+        { r: 5.2, tube: 0.14, tiltX: 1.05, tiltY: -0.45, speedX: 0.4, speedY: -0.65, alt: false },
+        { r: 6.3, tube: 0.13, tiltX: -0.35, tiltY: -0.95, speedX: -0.35, speedY: 0.5, alt: true }
+      ];
+      const rings = ringSpecs.map((spec) => {
+        const tGeo = new THREE.TorusGeometry(spec.r, spec.tube, 12, 48);
+        const mesh = new THREE.Mesh(tGeo, spec.alt ? mat2 : mat1);
+        mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(tGeo, 18), spec.alt ? edgeMat2 : edgeMat1));
+        mesh.rotation.set(spec.tiltX, spec.tiltY, 0);
+        gyroRoot.add(mesh);
+        return { mesh, spec };
+      });
+
+      const moonGeo = new THREE.OctahedronGeometry(0.42, 0);
+      const moonEdges = new THREE.EdgesGeometry(moonGeo, 10);
+      const moons = [];
+      for (let i = 0; i < 8; i++) {
+        const isAlt = i % 2 === 1;
+        const moon = new THREE.Mesh(moonGeo, isAlt ? mat2 : mat1);
+        moon.add(new THREE.LineSegments(moonEdges, isAlt ? edgeMat2 : edgeMat1));
+        const orbitR = 3.2 + (i % 4) * 1.15;
+        const phase = rand() * Math.PI * 2;
+        const tilt = (rand() - 0.5) * 1.4;
+        const speed = (i % 2 === 0 ? 1 : -1) * (0.75 + rand() * 0.65);
+        gyroRoot.add(moon);
+        moons.push({ moon, orbitR, phase, tilt, speed });
+      }
+
+      updateSceneFn = (t, p, sceneKick) => {
+        coreMesh.rotation.y = t * 0.85;
+        coreMesh.rotation.x = t * 0.45;
+        const pulse = 1.0 + Math.sin(t * 2.8) * 0.08 + sceneKick * 0.25;
+        coreMesh.scale.setScalar(pulse);
+
+        for (let i = 0; i < rings.length; i++) {
+          const { mesh, spec } = rings[i];
+          mesh.rotation.x = spec.tiltX + t * spec.speedX;
+          mesh.rotation.y = spec.tiltY + t * spec.speedY;
+          mesh.rotation.z = Math.sin(t * 0.4 + i) * 0.35;
+        }
+        for (let i = 0; i < moons.length; i++) {
+          const m = moons[i];
+          const a = m.phase + t * m.speed;
+          m.moon.position.set(
+            Math.cos(a) * m.orbitR,
+            Math.sin(a) * Math.sin(m.tilt) * m.orbitR,
+            Math.sin(a) * Math.cos(m.tilt) * m.orbitR
+          );
+          m.moon.rotation.y = t * 1.8;
+          m.moon.rotation.x = t * 1.1;
+        }
+        camera.position.set(
+          Math.sin(t * 0.42) * 1.6,
+          Math.cos(t * 0.36) * 0.9,
+          3.4 - Math.sin(t * 0.5) * 0.7 - sceneKick * 0.4
+        );
+        camera.up.set(Math.sin(t * 0.3) * 0.08, 1, 0).normalize();
+        camera.lookAt(0, -0.2, -13.5);
+      };
+    } else if (sceneMode === 2) {
+      // 2: Monolith Space Columns (28 lit vertical pillars pulsing along dual perspective grids)
+      const colCount = 28;
+      const boxGeo = new THREE.BoxGeometry(1.15, 7.6, 1.15);
+      const boxEdges = new THREE.EdgesGeometry(boxGeo, 15);
+      const columns = [];
+
+      for (let i = 0; i < colCount; i++) {
+        const side = i % 2 === 0 ? -1 : 1;
+        const isAlt = i % 4 >= 2;
+        const mesh = new THREE.Mesh(boxGeo, isAlt ? mat2 : mat1);
+        mesh.add(new THREE.LineSegments(boxEdges, isAlt ? edgeMat2 : edgeMat1));
+        const baseZ = tunnelMinZ + (Math.floor(i / 2) / (colCount / 2)) * tunnelSpan;
+        const laneX = side * (3.1 + (i % 3) * 0.95);
+        mesh.position.set(laneX, 0, baseZ);
+        sceneGroup.add(mesh);
+        columns.push({ mesh, baseZ, laneX, phase: rand() * Math.PI * 2, idx: i });
+      }
+
+      updateSceneFn = (t, p, sceneKick, activeIdx) => {
+        const speed = 11.5;
+        for (let i = 0; i < columns.length; i++) {
+          const c = columns[i];
+          const z = ((c.baseZ - tunnelMinZ + t * speed) % tunnelSpan) + tunnelMinZ;
+          const hScale = 0.68 + Math.sin(t * 2.4 + c.phase + z * 0.14) * 0.34 + sceneKick * 0.22;
+          c.mesh.position.z = z;
+          c.mesh.position.x = c.laneX + Math.sin(t * 0.7 + c.phase) * 0.25;
+          c.mesh.scale.set(1, Math.max(0.25, hScale), 1);
+          c.mesh.rotation.y = Math.sin(t * 0.5 + c.idx * 0.3) * 0.28;
+        }
+        const bank = Math.sin(t * 0.55) * 0.10 * (activeIdx % 2 === 0 ? 1 : -1);
+        camera.position.set(
+          Math.sin(t * 0.45) * 0.75,
+          Math.sin(t * 0.62) * 0.42,
+          3.8 - sceneKick * 0.42
+        );
+        camera.up.set(Math.sin(bank), Math.cos(bank), 0);
+        camera.lookAt(Math.sin(t * 0.4) * 0.6, 0, -24);
+      };
+    } else if (sceneMode === 3) {
+      // 3: Cosmic Double Helix (36 glowing spheres + 18 connecting rungs rotating & advancing)
+      const pairCount = 18;
+      const sphereGeo = new THREE.SphereGeometry(0.44, 16, 14);
+      const sphereEdges = new THREE.EdgesGeometry(sphereGeo, 20);
+      const rungGeo = new THREE.CylinderGeometry(0.08, 0.08, 5.2, 8);
+      rungGeo.rotateZ(Math.PI / 2);
+      const rungEdges = new THREE.EdgesGeometry(rungGeo, 18);
+
+      const helixPairs = [];
+      const span = 58;
+      const minZ = -52;
+
+      for (let i = 0; i < pairCount; i++) {
+        const nodeA = new THREE.Mesh(sphereGeo, mat1);
+        nodeA.add(new THREE.LineSegments(sphereEdges, edgeMat1));
+        const nodeB = new THREE.Mesh(sphereGeo, mat2);
+        nodeB.add(new THREE.LineSegments(sphereEdges, edgeMat2));
+        const rung = new THREE.Mesh(rungGeo, i % 2 === 0 ? mat1 : mat2);
+        rung.add(new THREE.LineSegments(rungEdges, i % 2 === 0 ? edgeMat1 : edgeMat2));
+
+        const group = new THREE.Group();
+        nodeA.position.x = -2.6;
+        nodeB.position.x = 2.6;
+        group.add(nodeA, nodeB, rung);
+        const baseZ = minZ + (i / pairCount) * span;
+        group.position.z = baseZ;
+        group.rotation.z = i * 0.36;
+        sceneGroup.add(group);
+        helixPairs.push({ group, baseZ, idx: i });
+      }
+
+      updateSceneFn = (t, p, sceneKick) => {
+        const speed = 9.0;
+        for (let i = 0; i < helixPairs.length; i++) {
+          const item = helixPairs[i];
+          const z = ((item.baseZ - minZ + t * speed) % span) + minZ;
+          item.group.position.z = z;
+          item.group.position.x = Math.sin(t * 0.5 + z * 0.05) * 0.65;
+          item.group.position.y = Math.cos(t * 0.45 + z * 0.05) * 0.45;
+          item.group.rotation.z = item.idx * 0.36 + t * 1.15 + sceneKick * 0.4;
+          const s = 1.0 + Math.sin(t * 2.5 + item.idx * 0.4) * 0.1;
+          item.group.scale.setScalar(s);
+        }
+        camera.position.set(
+          Math.sin(t * 0.48) * 1.1,
+          Math.cos(t * 0.52) * 0.7,
+          4.2 - sceneKick * 0.4
+        );
+        camera.up.set(0, 1, 0);
+        camera.lookAt(0, 0, -20);
+      };
+    } else if (sceneMode === 4) {
+      // 4: Gravity Wave Matrix (36 stepped 3D blocks rippling in radial waves + 4 expanding shock rings)
+      const matrixRoot = new THREE.Group();
+      matrixRoot.position.set(0, -1.8, -17);
+      matrixRoot.rotation.x = 0.28;
+      sceneGroup.add(matrixRoot);
+
+      const blockGeo = new THREE.BoxGeometry(1.35, 1.35, 1.35);
+      const blockEdges = new THREE.EdgesGeometry(blockGeo, 15);
+      const blocks = [];
+      const gridN = 6;
+      const spacing = 1.95;
+
+      for (let gx = 0; gx < gridN; gx++) {
+        for (let gz = 0; gz < gridN; gz++) {
+          const isAlt = (gx + gz) % 2 === 1;
+          const mesh = new THREE.Mesh(blockGeo, isAlt ? mat2 : mat1);
+          mesh.add(new THREE.LineSegments(blockEdges, isAlt ? edgeMat2 : edgeMat1));
+          const x = (gx - (gridN - 1) / 2) * spacing;
+          const z = (gz - (gridN - 1) / 2) * spacing;
+          const dist = Math.hypot(x, z);
+          mesh.position.set(x, 0, z);
+          matrixRoot.add(mesh);
+          blocks.push({ mesh, x, z, dist });
+        }
+      }
+
+      const shockRings = [];
+      const shockGeo = new THREE.TorusGeometry(1.0, 0.055, 10, 48);
+      const shockEdges = new THREE.EdgesGeometry(shockGeo, 18);
+      for (let i = 0; i < 4; i++) {
+        const ring = new THREE.Mesh(shockGeo, i % 2 === 0 ? mat1 : mat2);
+        ring.add(new THREE.LineSegments(shockEdges, i % 2 === 0 ? edgeMat1 : edgeMat2));
+        ring.rotation.x = Math.PI / 2;
+        ring.position.y = 1.6;
+        matrixRoot.add(ring);
+        shockRings.push({ ring, offset: i / 4 });
+      }
+
+      updateSceneFn = (t, p, sceneKick) => {
+        for (let i = 0; i < blocks.length; i++) {
+          const b = blocks[i];
+          const wave = Math.sin(b.dist * 0.95 - t * 3.4);
+          b.mesh.position.y = wave * 1.15;
+          b.mesh.scale.y = 0.8 + (wave + 1) * 0.55 + sceneKick * 0.25;
+          b.mesh.rotation.y = t * 0.35 + b.dist * 0.1;
+        }
+        for (let i = 0; i < shockRings.length; i++) {
+          const sr = shockRings[i];
+          const cycle = (t * 0.48 + sr.offset) % 1;
+          const rScale = 1.2 + cycle * 6.8;
+          sr.ring.scale.setScalar(rScale);
+          sr.ring.position.y = 1.2 + Math.sin(cycle * Math.PI) * 1.1;
+        }
+        matrixRoot.rotation.y = Math.sin(t * 0.35) * 0.25;
+        camera.position.set(
+          Math.sin(t * 0.4) * 1.2,
+          1.4 + Math.cos(t * 0.5) * 0.4,
+          3.2 - sceneKick * 0.45
+        );
+        camera.up.set(0, 1, 0);
+        camera.lookAt(0, -1.2, -17);
+      };
+    } else {
+      // 5: Crystal Polyhedron Vortex (28 lit octahedrons/icosahedrons spiraling toward camera)
+      const crystalCount = 28;
+      const octGeo = new THREE.OctahedronGeometry(0.95, 0);
+      const icoGeo = new THREE.IcosahedronGeometry(0.88, 0);
+      const octEdges = new THREE.EdgesGeometry(octGeo, 12);
+      const icoEdges = new THREE.EdgesGeometry(icoGeo, 12);
+      const crystals = [];
+
+      for (let i = 0; i < crystalCount; i++) {
+        const isIco = i % 2 === 1;
+        const isAlt = i % 3 === 0;
+        const mesh = new THREE.Mesh(isIco ? icoGeo : octGeo, isAlt ? mat2 : mat1);
+        mesh.add(new THREE.LineSegments(isIco ? icoEdges : octEdges, isAlt ? edgeMat2 : edgeMat1));
+        const baseZ = tunnelMinZ + (i / crystalCount) * tunnelSpan;
+        const angleOffset = i * 0.72 + rand() * 0.4;
+        const radius = 2.3 + (i % 4) * 0.65;
+        mesh.position.set(0, 0, baseZ);
+        sceneGroup.add(mesh);
+        crystals.push({
+          mesh,
+          baseZ,
+          angleOffset,
+          radius,
+          rotSpeedX: 0.7 + rand() * 0.8,
+          rotSpeedY: 0.8 + rand() * 0.9
+        });
+      }
+
+      updateSceneFn = (t, p, sceneKick, activeIdx) => {
+        const speed = 12.0;
+        for (let i = 0; i < crystals.length; i++) {
+          const cr = crystals[i];
+          const z = ((cr.baseZ - tunnelMinZ + t * speed) % tunnelSpan) + tunnelMinZ;
+          const a = cr.angleOffset + t * 0.85 + z * 0.08;
+          cr.mesh.position.set(
+            Math.cos(a) * cr.radius,
+            Math.sin(a) * cr.radius * 1.15,
+            z
+          );
+          cr.mesh.rotation.x = t * cr.rotSpeedX;
+          cr.mesh.rotation.y = t * cr.rotSpeedY;
+          cr.mesh.scale.setScalar(1.0 + sceneKick * 0.25);
+        }
+        const bank = Math.sin(t * 0.6) * 0.14 * (activeIdx % 2 === 0 ? 1 : -1);
+        camera.position.set(
+          Math.sin(t * 0.45) * 0.55,
+          Math.cos(t * 0.52) * 0.55,
+          3.9 - sceneKick * 0.45
+        );
+        camera.up.set(Math.sin(bank), Math.cos(bank), 0);
+        camera.lookAt(0, 0, -22);
+      };
+    }
+
+    // Setup 4 Distinct Middle HUD Panels (hudMode 0..3)
+    const curveLabelEl = document.getElementById("curve-label");
+    const curveMetric = document.getElementById("curve-metric");
+    const activeHudGroup = document.getElementById(`hud-mode-${hudMode}`);
+    activeHudGroup.setAttribute("display", "inline");
+
+    let updateHudFn = () => {};
+
+    if (hudMode === 0) {
+      // 0: Exponential Trajectory Curve
+      curveLabelEl.textContent = "DEEP SPACE TELEMETRY";
+      const telemetryPath = document.getElementById("telemetry-path");
+      const curveClipRect = document.getElementById("curve-clip-rect");
+      const telemetryDot = document.getElementById("telemetry-dot");
+      const telemetryHalo = document.getElementById("telemetry-halo");
+      const telemetryGhost = document.getElementById("telemetry-ghost");
+      telemetryGhost.setAttribute("stroke", `rgba(${pal.c1Rgb}, 0.22)`);
+      telemetryHalo.setAttribute("fill", `rgba(${pal.c2Rgb}, 0.34)`);
+      telemetryDot.setAttribute("fill", pal.c2);
+      document.querySelectorAll(".hud-grid-line").forEach((ln) => {
+        ln.setAttribute("stroke", `rgba(${pal.c1Rgb}, 0.16)`);
+      });
+
+      const pathTotalLen = telemetryPath.getTotalLength();
+      telemetryPath.style.strokeDasharray = `${pathTotalLen}`;
+
+      updateHudFn = (t, p) => {
+        const curveProgress = Math.min(Math.max(0.08 + p * 0.92, 0.08), 1.0);
+        telemetryPath.style.strokeDashoffset = `${(pathTotalLen * (1 - curveProgress)).toFixed(2)}`;
+        const pt = telemetryPath.getPointAtLength(pathTotalLen * curveProgress);
+        telemetryDot.setAttribute("cx", pt.x.toFixed(2));
+        telemetryDot.setAttribute("cy", pt.y.toFixed(2));
+        telemetryHalo.setAttribute("cx", pt.x.toFixed(2));
+        telemetryHalo.setAttribute("cy", pt.y.toFixed(2));
+        curveClipRect.setAttribute("width", Math.max(14, pt.x).toFixed(2));
+        const normProgress = Math.max(0, (curveProgress - 0.08) / 0.92);
+        const gravityExp = 2.0 + Math.pow(normProgress, 1.35) * 12.0;
+        curveMetric.textContent = `10^${gravityExp.toFixed(1)} G`;
+      };
+    } else if (hudMode === 1) {
+      // 1: 12-Bar Live Spectrum / Telemetry Equalizer
+      curveLabelEl.textContent = "QUANTUM FLUX SPECTRUM";
+      const svgNS = "http://www.w3.org/2000/svg";
+      const barCount = 12;
+      const barWidth = 48;
+      const gap = 26;
+      const startX = 22;
+      const bars = [];
+
+      for (let i = 0; i < barCount; i++) {
+        const x = startX + i * (barWidth + gap);
+        const track = document.createElementNS(svgNS, "rect");
+        track.setAttribute("x", String(x));
+        track.setAttribute("y", "16");
+        track.setAttribute("width", String(barWidth));
+        track.setAttribute("height", "184");
+        track.setAttribute("rx", "8");
+        track.setAttribute("fill", "rgba(255,255,255,0.06)");
+        activeHudGroup.appendChild(track);
+
+        const bar = document.createElementNS(svgNS, "rect");
+        bar.setAttribute("x", String(x));
+        bar.setAttribute("y", "100");
+        bar.setAttribute("width", String(barWidth));
+        bar.setAttribute("height", "100");
+        bar.setAttribute("rx", "8");
+        bar.setAttribute("fill", i % 3 === 2 ? pal.c2 : pal.c1);
+        activeHudGroup.appendChild(bar);
+
+        const cap = document.createElementNS(svgNS, "rect");
+        cap.setAttribute("x", String(x));
+        cap.setAttribute("y", "92");
+        cap.setAttribute("width", String(barWidth));
+        cap.setAttribute("height", "5");
+        cap.setAttribute("rx", "2.5");
+        cap.setAttribute("fill", "#ffffff");
+        activeHudGroup.appendChild(cap);
+
+        bars.push({ bar, cap, phase: i * 0.55 + (seed % 7) * 0.2, freq: 2.2 + (i % 4) * 0.7 });
+      }
+
+      updateHudFn = (t, p, sceneKick) => {
+        let sum = 0;
+        for (let i = 0; i < bars.length; i++) {
+          const b = bars[i];
+          const v = 0.22 + 0.36 * (0.5 + 0.5 * Math.sin(t * b.freq + b.phase))
+            + 0.26 * (0.5 + 0.5 * Math.cos(t * 3.8 - i * 0.42))
+            + Math.min(0.16, sceneKick * 0.25);
+          const norm = Math.min(0.98, Math.max(0.14, v));
+          const h = norm * 180;
+          const y = 200 - h;
+          b.bar.setAttribute("y", y.toFixed(1));
+          b.bar.setAttribute("height", h.toFixed(1));
+          b.cap.setAttribute("y", Math.max(14, y - 8).toFixed(1));
+          sum += norm;
+        }
+        const avg = sum / bars.length;
+        curveMetric.textContent = `${(42.0 + avg * 57.9).toFixed(1)} THz`;
+      };
+    } else if (hudMode === 2) {
+      // 2: Circular Radial Gauge + Radar Sweep
+      curveLabelEl.textContent = "ORBITAL RADAR LOCK";
+      const radarSweep = document.getElementById("radar-sweep");
+      const radarWedge = document.getElementById("radar-wedge");
+      const blip1 = document.getElementById("radar-blip-1");
+      const blip2 = document.getElementById("radar-blip-2");
+      const blip3 = document.getElementById("radar-blip-3");
+      const gaugeArc = document.getElementById("radial-gauge-arc");
+      const gaugePct = document.getElementById("radial-gauge-pct");
+
+      radarSweep.setAttribute("stroke", pal.c1);
+      radarWedge.setAttribute("fill", `rgba(${pal.c1Rgb}, 0.22)`);
+      blip1.setAttribute("fill", pal.c2);
+      blip2.setAttribute("fill", pal.c1);
+      blip3.setAttribute("fill", pal.c2);
+
+      const radius = 82;
+      const circumference = 2 * Math.PI * radius;
+      gaugeArc.setAttribute("stroke-dasharray", circumference.toFixed(2));
+
+      updateHudFn = (t, p, sceneKick) => {
+        const angle = (t * 1.9) % (Math.PI * 2);
+        const sx = Math.cos(angle) * 88;
+        const sy = Math.sin(angle) * 88;
+        const wx = Math.cos(angle - 0.65) * 88;
+        const wy = Math.sin(angle - 0.65) * 88;
+        radarSweep.setAttribute("x2", sx.toFixed(2));
+        radarSweep.setAttribute("y2", sy.toFixed(2));
+        radarWedge.setAttribute("d", `M 0 0 L ${sx.toFixed(2)} ${sy.toFixed(2)} A 88 88 0 0 0 ${wx.toFixed(2)} ${wy.toFixed(2)} Z`);
+
+        blip1.setAttribute("r", (4.5 + Math.sin(t * 4.0) * 1.5).toFixed(2));
+        blip2.setAttribute("r", (3.8 + Math.cos(t * 3.2) * 1.4).toFixed(2));
+        blip3.setAttribute("r", (4.2 + sceneKick * 3.0).toFixed(2));
+
+        const gaugeProg = Math.min(1, Math.max(0.05, p * 0.95 + 0.05));
+        gaugeArc.setAttribute("stroke-dashoffset", (circumference * (1 - gaugeProg)).toFixed(2));
+        gaugePct.textContent = `${Math.round(gaugeProg * 100)}%`;
+        curveMetric.textContent = `${String(Math.round((angle * 180) / Math.PI)).padStart(3, "0")}° LOCK`;
+      };
+    } else {
+      // 3: Dual-Line Tension Waveform
+      curveLabelEl.textContent = "GRAVITATIONAL WAVEFORM";
+      const wave1 = document.getElementById("wave-line-1");
+      const wave2 = document.getElementById("wave-line-2");
+      const waveCursor = document.getElementById("wave-cursor");
+      wave1.setAttribute("stroke", pal.c1);
+      wave2.setAttribute("stroke", pal.c2);
+
+      const samples = 64;
+      updateHudFn = (t, p, sceneKick) => {
+        let d1 = "";
+        let d2 = "";
+        const amp = 46 + sceneKick * 28;
+        for (let i = 0; i <= samples; i++) {
+          const x = (i / samples) * 904;
+          const nx = i / samples;
+          const env = Math.sin(nx * Math.PI);
+          const y1 = 108 + Math.sin(nx * 14.0 - t * 4.2) * amp * env * Math.cos(nx * 5.0 + t * 1.3);
+          const y2 = 108 + Math.cos(nx * 11.0 + t * 3.4) * (amp * 0.72) * env;
+          d1 += `${i === 0 ? "M" : " L"} ${x.toFixed(1)} ${y1.toFixed(1)}`;
+          d2 += `${i === 0 ? "M" : " L"} ${x.toFixed(1)} ${y2.toFixed(1)}`;
+        }
+        wave1.setAttribute("d", d1);
+        wave2.setAttribute("d", d2);
+        const cx = (p * 904).toFixed(1);
+        waveCursor.setAttribute("x1", cx);
+        waveCursor.setAttribute("x2", cx);
+        const freqVal = 1.2 + Math.abs(Math.sin(t * 2.1)) * 8.4 + sceneKick * 2.5;
+        curveMetric.textContent = `${freqVal.toFixed(2)} Hz`;
+      };
+    }
+
     const scenePill = document.getElementById("scene-pill");
     const kickerEl = document.getElementById("kicker-text");
     const headlineEl = document.getElementById("headline-text");
     const captionBox = document.getElementById("caption-box");
-    const telemetryPath = document.getElementById("telemetry-path");
-    const curveClipRect = document.getElementById("curve-clip-rect");
-    const telemetryDot = document.getElementById("telemetry-dot");
-    const telemetryHalo = document.getElementById("telemetry-halo");
-    const curveMetric = document.getElementById("curve-metric");
-    const pathTotalLen = telemetryPath.getTotalLength();
-    telemetryPath.style.strokeDasharray = `${pathTotalLen}`;
-
     const totalScenes = (MANIFEST.scenes || []).length || 1;
 
     function renderAt(t) {
@@ -528,7 +1135,7 @@
       gridCeilA.position.z = -16 + gridStep;
       gridCeilB.position.z = -16 - gridSize + gridStep;
 
-      // 2. Stream 1,000 warp stars forward continuously
+      // 2. Stream 900 warp stars forward continuously
       const posAttr = starGeo.getAttribute("position");
       const starSpan = tunnelSpan + 8;
       for (let i = 0; i < starCount; i++) {
@@ -539,54 +1146,13 @@
       }
       posAttr.needsUpdate = true;
 
-      // 3. Stream 28 solid metallic hexagonal/octagonal portal frames (-56 -> +8) with helical twist
-      const portalSpeed = 13.5;
-      const twistBase = t * 0.42 + p * 1.8 + sceneKick * 0.25;
-      for (let i = 0; i < portals.length; i++) {
-        const portal = portals[i];
-        const z = ((portal.baseZ - tunnelMinZ + t * portalSpeed) % tunnelSpan) + tunnelMinZ;
-        const depthFrac = Math.max(0, (tunnelMaxZ - z) / tunnelSpan);
-        const curveAmp = Math.pow(depthFrac, 1.45);
-        portal.mesh.position.x = Math.sin(t * 0.55 + z * 0.065) * 2.1 * curveAmp;
-        portal.mesh.position.y = Math.cos(t * 0.46 + z * 0.06) * 1.55 * curveAmp;
-        portal.mesh.position.z = z;
-        portal.mesh.rotation.z = portal.baseRot + twistBase + portal.idx * 0.16;
-      }
+      // 3. Update active 3D scene architecture & camera
+      updateSceneFn(t, p, sceneKick, activeIdx);
 
-      horizonRing.position.x = Math.sin(t * 0.55 - 54 * 0.065) * 1.95;
-      horizonRing.position.y = Math.cos(t * 0.46 - 54 * 0.06) * 1.45;
-      horizonRing.rotation.z = -t * 1.1;
-      horizonRing.scale.setScalar(1.0 + Math.sin(t * 2.6) * 0.12 + sceneKick * 0.35);
+      // 4. Update active middle HUD panel
+      updateHudFn(t, p, sceneKick);
 
-      // 4. Smooth camera banking/pitching & forward dive synced to t and scene state
-      const bankSign = activeIdx % 2 === 0 ? 1 : -1;
-      const bankAngle = Math.sin(t * 0.65) * 0.14 + sceneKick * 0.12 * bankSign;
-      camera.position.set(
-        Math.sin(t * 0.52) * 0.62,
-        Math.cos(t * 0.68) * 0.48,
-        3.8 - Math.sin(t * 0.72) * 0.65 - sceneKick * 0.45
-      );
-      camera.up.set(Math.sin(bankAngle), Math.cos(bankAngle), 0);
-      camera.lookAt(
-        Math.sin(t * 0.48) * 0.95,
-        Math.cos(t * 0.56) * 0.72,
-        -24
-      );
-
-      // 5. Sync SVG deep-space telemetry curve & exponential gravity readout (10^2 G -> 10^14 G)
-      const curveProgress = Math.min(Math.max(0.08 + p * 0.92, 0.08), 1.0);
-      telemetryPath.style.strokeDashoffset = `${(pathTotalLen * (1 - curveProgress)).toFixed(2)}`;
-      const pt = telemetryPath.getPointAtLength(pathTotalLen * curveProgress);
-      telemetryDot.setAttribute("cx", pt.x.toFixed(2));
-      telemetryDot.setAttribute("cy", pt.y.toFixed(2));
-      telemetryHalo.setAttribute("cx", pt.x.toFixed(2));
-      telemetryHalo.setAttribute("cy", pt.y.toFixed(2));
-      curveClipRect.setAttribute("width", Math.max(14, pt.x).toFixed(2));
-      const normProgress = Math.max(0, (curveProgress - 0.08) / 0.92);
-      const gravityExp = 2.0 + Math.pow(normProgress, 1.35) * 12.0;
-      curveMetric.textContent = `10^${gravityExp.toFixed(1)} G`;
-
-      // 6. Update HUD & captions
+      // 5. Update top HUD & captions
       if (activeScene) {
         scenePill.textContent = `${String(activeIdx + 1).padStart(2, "0")} / ${String(totalScenes).padStart(2, "0")}`;
         kickerEl.textContent = activeScene.kicker || "COSMIC DISCOVERY";
