@@ -18,3 +18,5 @@
 
 ## Next Step
 - Monitor the next scheduled GitHub Actions `daily_cosmic_shorts.yml` run for SwiftShader render time and YouTube upload.
+
+- (`2026-12-20`) Raised title truncation cap from 52 -> 90 chars in main.py to prevent mid-sentence title truncation.
